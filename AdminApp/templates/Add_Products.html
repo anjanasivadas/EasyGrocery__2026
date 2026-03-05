@@ -1,0 +1,57 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+
+            <h4 class="card-title">Add Products</h4>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" action="{% url 'add_products' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Select Category</label>
+                    <select name="category" class="form-control" required>
+                        <option value="">-- Select Category --</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.Category_Name }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if error %}
+                        <span style="color:red">{{ error }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="Product_Name" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" name="Price" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="Description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <input type="file" name="Product_Image" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Product</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Product Details</h4>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th> Category Name </th>
+                            <th> Product Name </th>
+                            <th> Price </th>
+                            <th> Description </th>
+                            <th> Product Image </th>
+                            <th> Options </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <!-- Access category via ForeignKey -->
+                            <td>{{ product.Category.Category_Name }}</td>
+                            <td>{{ product.Product_Name }}</td>
+                            <td>₹{{ product.Price }}</td>
+                            <td>{{ product.Description }}</td>
+                            <td>
+                                {% if product.Product_Image %}
+                                    <img src="{{ product.Product_Image.url }}" width="60" height="60" style="object-fit: cover; border-radius: 6px;">
+                                {% else %}
+                                    No Image
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a class="btn btn-outline-primary" href="{% url 'edit_product' product.id %}">Edit</a>
+                                <a class="btn btn-outline-danger" href="{% url 'delete_product' product.id %}" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center">No Products Found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
